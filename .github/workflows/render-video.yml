@@ -6,6 +6,7 @@ on:
       - 'src/**'
       - 'package.json'
       - 'remotion.config.ts'
+      - 'tsconfig.json'
       - '.github/workflows/render-video.yml'
   workflow_dispatch:
 permissions:
