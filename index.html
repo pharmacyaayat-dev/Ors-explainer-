@@ -1,30 +1,52 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ORS — Rehydrate Right</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071827">
+<title>ORS — Restore the Balance</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#071b2b;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
-main{min-height:100svh;display:grid;place-items:center;padding:24px;text-align:center;background:radial-gradient(circle at 50% 38%,#174d65 0,#0b293d 48%,#061522 100%)}
-.scene{width:min(100%,520px);animation:enter .8s ease both}.eyebrow{letter-spacing:.2em;color:#70e0d0;font-size:12px;font-weight:bold}.headline{font-size:clamp(34px,8vw,58px);line-height:1.02;margin:18px 0}.sub{font-size:18px;line-height:1.5;color:#d3e8ef}.visual{height:240px;display:grid;place-items:center;margin:24px 0}.glass{width:116px;height:160px;border:5px solid #c9f5f1;border-top:0;border-radius:0 0 25px 25px;position:relative;overflow:hidden;box-shadow:0 0 35px #3de0d044}.water{position:absolute;bottom:0;left:0;width:100%;height:65%;background:linear-gradient(#67e5dfaa,#20a9d8);animation:fill 2s ease both}.sachet{font-size:46px;filter:drop-shadow(0 8px 14px #0008)}.molecules{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}.molecules span{padding:15px 18px;border-radius:50%;background:#ffffff15;border:1px solid #7de4dc;font-weight:bold;color:#9ff8e9;animation:float 2s infinite alternate}.gut{font-size:100px;filter:drop-shadow(0 0 20px #ff9c6b)}.note{font-size:12px;color:#a8c4d0;margin-top:22px}.progress{position:fixed;bottom:0;left:0;height:5px;background:#5ee5d4;animation:progress 8s linear forwards}
-@keyframes enter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes fill{from{height:0}to{height:65%}}@keyframes float{to{transform:translateY(-12px)}}@keyframes progress{to{width:100%}}
-</style>
-</head>
-<body><main><section class="scene" id="scene">
-<div class="eyebrow">A SIMPLE WAY TO REHYDRATE</div>
-<h1 class="headline">When dehydration strikes…</h1>
-<p class="sub">Your body loses water and important salts.</p>
-<div class="visual"><div class="sachet">💧</div></div>
-<p class="note">ORS = Oral Rehydration Salts</p>
-</section></main><div class="progress"></div>
+:root{--mint:#8af3df;--cyan:#43c8e8;--ink:#061522;--white:#f5ffff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--ink);color:var(--white);font-family:Inter,Arial,sans-serif}
+body{display:grid;place-items:center}
+.ad{position:relative;width:min(100vw,56.25vh);height:min(177.78vw,100vh);aspect-ratio:9/16;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 40%,#15536a 0,#0a2c40 42%,#061522 78%)}
+.ad:before{content:"";position:absolute;inset:-30%;background:repeating-linear-gradient(115deg,transparent 0 70px,#ffffff08 71px 72px);transform:translateX(-10%);animation:lightSweep 9s linear infinite;z-index:-1}
+.noise{position:absolute;inset:0;opacity:.14;background-image:radial-gradient(#fff 0.55px,transparent .55px);background-size:5px 5px;pointer-events:none}
+.topline{position:absolute;top:5.5%;left:8%;right:8%;display:flex;justify-content:space-between;align-items:center;font-size:10px;letter-spacing:.2em;color:#b7e9e8;font-weight:700}
+.brandmark{display:flex;align-items:center;gap:8px}.brandmark i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 14px var(--mint)}
+.content{position:absolute;inset:13% 7% 10%;display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--mint);font-weight:800;min-height:18px}
+h1{font-size:clamp(32px,8vw,52px);line-height:.99;letter-spacing:-.045em;margin:14px 0 12px;max-width:95%;text-wrap:balance}
+.sub{font-size:clamp(14px,3.8vw,17px);line-height:1.48;color:#d2e9ed;max-width:340px;margin:0 auto}
+.stage{position:relative;width:100%;height:47%;min-height:245px;display:grid;place-items:center;margin:2% 0 1%}
+.floor{position:absolute;bottom:12%;width:82%;height:13%;border-radius:50%;background:#44d9d4;filter:blur(35px);opacity:.22}
+.product{position:absolute;left:17%;top:18%;width:31%;height:60%;transform-style:preserve-3d;transform:perspective(800px) rotateY(-20deg) rotateX(5deg);filter:drop-shadow(15px 22px 18px #0008);animation:packFloat 4s ease-in-out infinite}
+.sachet-front{position:absolute;inset:0;background:linear-gradient(110deg,#e9fff9 0%,#b8f4e8 48%,#f7ffff 100%);clip-path:polygon(4% 0,96% 0,100% 3%,97% 97%,92% 100%,5% 98%,0 95%,3% 4%);border-radius:8px;color:#063344;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;box-shadow:inset -9px 0 15px #0d6b7040,inset 5px 0 9px #fff}
+.sachet-front:before,.sachet-front:after{content:"";position:absolute;left:4%;right:4%;height:5px;background:#4db8b0;opacity:.5}.sachet-front:before{top:5%}.sachet-front:after{bottom:5%}
+.sachet-side{position:absolute;top:2%;right:-9%;width:10%;height:96%;background:linear-gradient(90deg,#238c91,#075367);transform:skewY(-2deg);transform-origin:left}
+.pack-drop{font-size:34px;line-height:1;margin-bottom:10px;color:#078d91}.pack-name{font-weight:1000;font-size:clamp(14px,4vw,21px);letter-spacing:-.06em;line-height:.95}.pack-sub{font-size:7px;letter-spacing:.15em;font-weight:900;margin-top:7px}.pack-rule{width:70%;height:2px;background:#078d91;margin:10px 0 7px}.pack-small{font-size:6px;font-weight:800;letter-spacing:.1em}
+.glass-wrap{position:absolute;right:13%;top:25%;width:34%;height:57%;display:grid;place-items:center;transform:rotate(3deg);animation:glassFloat 4s ease-in-out infinite}
+.glass{position:relative;width:67%;height:91%;border:3px solid #d7fffb;border-top:0;border-radius:4px 4px 23px 23px;clip-path:polygon(5% 0,95% 0,84% 100%,16% 100%);background:linear-gradient(90deg,#ffffff22,#c8ffff08 35%,#fff2 70%,#fff1);box-shadow:inset 0 0 16px #d5ffff35,0 0 30px #5de8dd30;overflow:hidden}
+.water{position:absolute;bottom:0;left:0;right:0;height:68%;background:linear-gradient(180deg,#67e8edaa,#159bc8dd);clip-path:polygon(0 7%,15% 4%,30% 8%,48% 3%,66% 7%,82% 4%,100% 7%,100% 100%,0 100%);animation:waterRise 2s ease-out both}
+.bubble{position:absolute;width:6px;height:6px;border:1px solid #d8ffff;border-radius:50%;background:#ffffff66;bottom:20%;left:28%;animation:bubble 2.4s linear infinite}.bubble:nth-child(2){left:62%;animation-delay:.7s}.bubble:nth-child(3){left:45%;animation-delay:1.2s}
+.reflection{position:absolute;top:5%;left:18%;width:10%;height:78%;border-radius:50%;background:#fff;opacity:.38;filter:blur(3px)}
+.particles{position:absolute;inset:0;pointer-events:none}.particle{position:absolute;border:1px solid #8af3df88;color:#bafff2;background:#ffffff0b;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:900;box-shadow:0 0 18px #63e5d52b;animation:orbit 5s ease-in-out infinite}.p1{left:8%;top:18%;width:34px;height:34px}.p2{right:7%;top:8%;width:28px;height:28px;animation-delay:-1s}.p3{left:9%;bottom:18%;width:26px;height:26px;animation-delay:-2s}.p4{right:7%;bottom:20%;width:36px;height:36px;animation-delay:-3s}
+.footer{position:absolute;bottom:5%;left:8%;right:8%;display:flex;flex-direction:column;align-items:center;gap:9px}.tagline{font-weight:900;letter-spacing:.13em;font-size:12px;color:#eafffc}.disclaimer{font-size:9px;line-height:1.35;color:#a8c7d1;max-width:310px}
+.progress{position:absolute;bottom:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--mint),var(--cyan));box-shadow:0 0 14px var(--mint);z-index:5}
+.scene{position:absolute;inset:0;opacity:0;transform:translateY(14px) scale(.985);transition:opacity .65s ease,transform .65s ease;pointer-events:none}.scene.active{opacity:1;transform:none}
+.scene.active .stage{animation:stageIn .8s .12s both}.scene.active h1{animation:copyIn .65s .05s both}.scene.active .sub{animation:copyIn .65s .18s both}
+@keyframes packFloat{0%,100%{transform:perspective(800px) rotateY(-20deg) rotateX(5deg) translateY(0)}50%{transform:perspective(800px) rotateY(-14deg) rotateX(2deg) translateY(-11px)}}
+@keyframes glassFloat{0%,100%{transform:rotate(3deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-8px)}}
+@keyframes waterRise{from{height:0}to{height:68%}}@keyframes bubble{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-115px);opacity:0}}
+@keyframes orbit{0%,100%{transform:translateY(0) rotate(0);opacity:.7}50%{transform:translateY(-14px) rotate(12deg);opacity:1}}
+@keyframes stageIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}@keyframes copyIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes lightSweep{to{transform:translateX(18%)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="ad" role="img" aria-label="Animated ORS educational product advertisement">
+<div class="noise"></div><div class="topline"><span class="brandmark"><i></i> ORS EDUCATION</span><span>REHYDRATION SERIES</span></div>
+<div class="scene active" id="s1"><div class="content"><div class="kicker">WHEN YOUR BODY NEEDS HYDRATION</div><h1>Dehydration can drain more than water.</h1><p class="sub">Your body also loses essential salts and fluids.</p><div class="stage"><div class="floor"></div><div class="product"><div class="sachet-side"></div><div class="sachet-front"><div class="pack-drop">✦</div><div class="pack-name">ORAL<br>REHYDRATION</div><div class="pack-sub">SALTS</div><div class="pack-rule"></div><div class="pack-small">ORS · ELECTROLYTES</div></div></div><div class="glass-wrap"><div class="glass"><div class="water"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="reflection"></div></div></div><div class="particles"><span class="particle p1">Na+</span><span class="particle p2">K+</span><span class="particle p3">Cl−</span><span class="particle p4">H₂O</span></div></div></div></div>
+<div class="scene" id="s2"><div class="content"><div class="kicker">A SMART BALANCE</div><h1>Water. Glucose. Electrolytes.</h1><p class="sub">ORS helps the intestine absorb water and salts together.</p><div class="stage"><div class="floor"></div><div class="product"><div class="sachet-side"></div><div class="sachet-front"><div class="pack-drop">✦</div><div class="pack-name">ORAL<br>REHYDRATION</div><div class="pack-sub">SALTS</div><div class="pack-rule"></div><div class="pack-small">ORS · ELECTROLYTES</div></div></div><div class="glass-wrap"><div class="glass"><div class="water"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="reflection"></div></div></div><div class="particles"><span class="particle p1">Na+</span><span class="particle p2">Glucose</span><span class="particle p3">K+</span><span class="particle p4">H₂O</span></div></div></div></div>
+<div class="scene" id="s3"><div class="content"><div class="kicker">REHYDRATE THE RIGHT WAY</div><h1>Restore the balance.</h1><p class="sub">Prepare ORS exactly as directed on the sachet, using the stated amount of clean water.</p><div class="stage"><div class="floor"></div><div class="product"><div class="sachet-side"></div><div class="sachet-front"><div class="pack-drop">✦</div><div class="pack-name">ORAL<br>REHYDRATION</div><div class="pack-sub">SALTS</div><div class="pack-rule"></div><div class="pack-small">ORS · ELECTROLYTES</div></div></div><div class="glass-wrap"><div class="glass"><div class="water"></div><div class="bubble"></div><div class="bubble"></div><div class="bubble"></div><div class="reflection"></div></div></div></div><div class="footer"><div class="tagline">REHYDRATE. RECOVER. REPEAT.</div><div class="disclaimer">Follow the sachet's mixing instructions. Seek medical advice for severe dehydration or persistent symptoms.</div></div></div></div>
+<div class="progress" id="progress"></div></div>
 <script>
-const scenes=[
-['A SIMPLE WAY TO REHYDRATE','When dehydration strikes…','Your body loses water and important salts.','💧','ORS = Oral Rehydration Salts'],
-['THE SCIENCE IS SIMPLE','Water + glucose + electrolytes','ORS helps your intestine absorb water and essential salts.','🧪','A balanced oral rehydration solution'],
-['HELP RESTORE THE BALANCE','Rehydrate. Recover.','Use ORS exactly as directed on the sachet, with the stated amount of clean water.','💙','Seek medical help for severe dehydration or persistent symptoms.']
-];
-let i=0;const el=document.getElementById('scene');
-function show(){const s=scenes[i];el.innerHTML='<div class="eyebrow">'+s[0]+'</div><h1 class="headline">'+s[1]+'</h1><p class="sub">'+s[2]+'</p><div class="visual"><div style="font-size:112px;filter:drop-shadow(0 0 24px #5ee5d455)">'+s[3]+'</div></div><p class="note">'+s[4]+'</p>';el.style.animation='none';void el.offsetWidth;el.style.animation='enter .8s ease both';}
-show();setInterval(()=>{i=(i+1)%scenes.length;show()},2600);
+const scenes=[document.getElementById('s1'),document.getElementById('s2'),document.getElementById('s3')];const duration=3000,total=duration*scenes.length;let start=performance.now();function frame(now){let elapsed=(now-start)%total;let idx=Math.floor(elapsed/duration);scenes.forEach((s,i)=>s.classList.toggle('active',i===idx));document.getElementById('progress').style.width=(elapsed/total*100)+'%';requestAnimationFrame(frame)}requestAnimationFrame(frame);
 </script></body></html>
