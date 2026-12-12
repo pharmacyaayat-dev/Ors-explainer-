@@ -1,0 +1,17 @@
+{
+  "name": "aayat-video-automation",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "render": "remotion render src/index.ts AayatAd out/aayat-ad.mp4 --props=./jobs/active.json"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.400",
+    "remotion": "4.0.400",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3"
+  }
+}
