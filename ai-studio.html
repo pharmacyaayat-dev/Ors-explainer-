@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071522">
+<title>Aayat Boost AI Video Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#071522;--panel:#102638;--line:#29485b;--mint:#a4f4df;--muted:#a9c0cb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#16495a 0,#071522 48%);color:#f2fbff;font:15px system-ui,Arial,sans-serif}
+header{padding:18px 16px;border-bottom:1px solid #203c4d;display:flex;justify-content:space-between;align-items:center;gap:10px}header b{letter-spacing:.12em;font-size:13px}header small{color:var(--muted)}
+main{max-width:760px;margin:auto;padding:22px 14px 48px}.intro h1{font-size:clamp(28px,7vw,42px);line-height:1.03;margin:8px 0 10px}.intro p{color:#bed0d8;line-height:1.5;margin:0 0 20px}.tag{color:var(--mint);font-size:11px;font-weight:800;letter-spacing:.18em}
+.panel{background:#0e2434;border:1px solid var(--line);border-radius:17px;padding:16px;margin:14px 0;box-shadow:0 12px 34px #0003}
+h2{font-size:15px;margin:0 0 13px}.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;color:#c4d8df;font-size:12px;margin:12px 0 6px}
+select,textarea,input[type=text]{width:100%;background:#081a28;border:1px solid #35566a;color:#f5ffff;border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:145px;resize:vertical;line-height:1.5}
+button,.linkbtn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #3b6576;background:#16384b;color:#f3ffff;border-radius:10px;padding:12px 14px;font-weight:750;font-size:13px;text-decoration:none;cursor:pointer}
+button.primary{background:var(--mint);color:#062432;border-color:var(--mint)}button:disabled{opacity:.4;cursor:not-allowed}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.actions>*{flex:1}
+#preview{width:100%;max-height:360px;object-fit:contain;background:#071522;border:1px dashed #426477;border-radius:12px;display:none;margin-top:12px}
+.drop{border:1px dashed #4a7485;border-radius:13px;padding:18px;text-align:center;background:#091c2a}
+.status{margin-top:10px;color:var(--mint);font-size:12px;min-height:18px}
+.notice{border-left:3px solid #e5bd65;padding:10px 12px;background:#2b281b;color:#f0dfb6;border-radius:5px;font-size:12px;line-height:1.5}
+.pill{display:inline-block;border:1px solid #3a6675;color:var(--mint);border-radius:30px;padding:4px 9px;font-size:10px;font-weight:800}
+footer{text-align:center;color:#7795a4;font-size:11px;padding:12px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}header small{font-size:10px}}
+</style>
+</head>
+<body>
+<header><b>AAYAT BOOST / AI STUDIO</b><small>PRODUCT FILM WORKSPACE · BETA</small></header>
+<main>
+<section class="intro"><div class="tag">IMAGE-TO-VIDEO WORKFLOW</div><h1>Make your product<br>the hero.</h1><p>Prepare a cinematic Aayat Boost product-ad generation job. Choose a model, upload your product image and refine the motion prompt from your phone.</p><span class="pill">WAN 2.2</span> <span class="pill">LTX-VIDEO</span></section>
+<section class="panel">
+<h2>01 / Choose your video model</h2>
+<div class="grid">
+<div><label for="model">Generation model</label><select id="model"><option value="wan">Wan 2.2 · Image to Video (recommended)</option><option value="ltx">LTX-Video · Image to Video</option></select></div>
+<div><label for="duration">Clip duration target</label><select id="duration"><option>5 seconds</option><option selected>8 seconds</option><option>10 seconds</option></select></div>
+</div>
+<p class="muted" id="modelnote">Best first test for a dramatic product reveal. Actual output length and settings depend on the connected workflow.</p>
+</section>
+<section class="panel">
+<h2>02 / Upload product artwork</h2>
+<div class="drop"><input id="image" type="file" accept="image/png,image/jpeg,image/webp"><p class="muted">Use a clear, front-facing image of the actual approved sachet. PNG, JPG or WebP.</p></div>
+<img id="preview" alt="Uploaded product image preview">
+<p class="muted">A generated video model may distort small label text. Use the approved pack artwork for final compositing and verify every frame before publishing.</p>
+</section>
+<section class="panel">
+<h2>03 / Direct the scene</h2>
+<label for="prompt">Video prompt</label>
+<textarea id="prompt">Premium photorealistic pharmaceutical hydration product commercial. Preserve the exact uploaded AAYAT BOOST ORS sachet design, typography, colours and proportions. The sachet stands upright in a luxurious dark teal studio environment. A dramatic crystal-clear water splash flows in slow motion behind the product, tiny water droplets sparkle under cinematic studio lighting. The camera makes a smooth, slow push-in towards the sachet. Realistic metallic packaging reflections, premium product photography, physically realistic water, sharp product focus, elegant commercial cinematography. Keep the sachet text unchanged and readable. No extra products, no additional text, no distorted packaging.</textarea>
+<label for="negative">Negative prompt</label>
+<textarea id="negative" style="min-height:82px">misspelled text, altered logo, changed packaging, duplicate sachets, extra labels, warped packet, blurry product, flicker, jitter, cartoon, illustration, watermark, subtitles, extra text</textarea>
+<div class="actions"><button id="copy" class="primary">Copy generation prompt</button><button id="reset">Reset prompt</button></div>
+<div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>04 / Render connection</h2>
+<div class="notice"><b>GPU service not connected yet.</b><br>This GitHub Pages studio is the control interface; it cannot run video models on its own. A remote ComfyUI/Wan or LTX GPU endpoint must be deployed and connected before the Render button can safely submit jobs.</div>
+<div class="actions"><button disabled>Render video — awaiting GPU connection</button><a class="linkbtn" href="https://www.kaggle.com/code" target="_blank" rel="noopener">Open Kaggle GPU</a></div>
+<p class="muted">No API key is requested or stored by this page. Never paste private access tokens into a public GitHub repository.</p>
+</section>
+<section class="panel">
+<h2>05 / Production checklist</h2>
+<p class="muted">□ Approved product pack image uploaded<br>□ Model and workflow tested on available GPU<br>□ Label, logo and typography checked frame-by-frame<br>□ Claims and preparation directions checked against approved label<br>□ Voice-over, sound and final edit added</p>
+</section>
+<footer>AAYAT BOOST · AI VIDEO STUDIO · EXPERIMENTAL WORKFLOW</footer>
+</main>
+<script>
+const model=document.querySelector('#model'),note=document.querySelector('#modelnote'),image=document.querySelector('#image'),preview=document.querySelector('#preview'),prompt=document.querySelector('#prompt'),negative=document.querySelector('#negative'),status=document.querySelector('#status');
+model.addEventListener('change',()=>{note.textContent=model.value==='wan'?'Best first test for a dramatic product reveal. Actual output length and settings depend on the connected workflow.':'Alternative model to benchmark for speed and visual quality. Actual output length and settings depend on the connected workflow.'});
+image.addEventListener('change',()=>{const file=image.files&&image.files[0];if(!file)return;if(!/^image\/(png|jpeg|webp)$/.test(file.type)){status.textContent='Please select a PNG, JPG or WebP image.';return}preview.src=URL.createObjectURL(file);preview.style.display='block';status.textContent='Image loaded in this browser preview. It has not been uploaded to a GPU service.'});
+document.querySelector('#copy').addEventListener('click',async()=>{const text='MODEL: '+(model.value==='wan'?'Wan 2.2':'LTX-Video')+'\nDURATION: '+document.querySelector('#duration').value+'\n\nPROMPT:\n'+prompt.value+'\n\nNEGATIVE PROMPT:\n'+negative.value;try{await navigator.clipboard.writeText(text);status.textContent='Model settings and prompts copied.'}catch(e){status.textContent='Clipboard unavailable. Select and copy the prompt text manually.'}});
+document.querySelector('#reset').addEventListener('click',()=>{prompt.value='Premium photorealistic pharmaceutical hydration product commercial. Preserve the exact uploaded AAYAT BOOST ORS sachet design, typography, colours and proportions. The sachet stands upright in a luxurious dark teal studio environment. A dramatic crystal-clear water splash flows in slow motion behind the product, tiny water droplets sparkle under cinematic studio lighting. The camera makes a smooth, slow push-in towards the sachet. Realistic metallic packaging reflections, premium product photography, physically realistic water, sharp product focus, elegant commercial cinematography. Keep the sachet text unchanged and readable. No extra products, no additional text, no distorted packaging.';negative.value='misspelled text, altered logo, changed packaging, duplicate sachets, extra labels, warped packet, blurry product, flicker, jitter, cartoon, illustration, watermark, subtitles, extra text';status.textContent='Default prompt restored.'});
+</script>
+</body></html>
