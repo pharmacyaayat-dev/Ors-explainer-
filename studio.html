@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071522">
+<title>ORS 3D Ad Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#071522;--panel:#102638;--mint:#8af3df;--cyan:#43c8e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4ffff;font:14px system-ui,Arial,sans-serif}
+header{padding:14px 16px 10px;display:flex;justify-content:space-between;align-items:center}header strong{letter-spacing:.12em;font-size:12px}header span{color:#9bbac6;font-size:11px}
+main{max-width:620px;margin:auto;padding:0 12px 24px}
+#stage{position:relative;width:min(100%,430px);aspect-ratio:9/16;margin:0 auto;background:#09283b;border-radius:20px;overflow:hidden;border:1px solid #214356}
+canvas{display:block;width:100%;height:100%}
+.overlay{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;align-items:center;text-align:center;padding:8% 7%}
+.top{width:100%;display:flex;justify-content:space-between;font-size:9px;letter-spacing:.18em;color:#b8e9e8;font-weight:800}
+.copy{margin-top:10%;max-width:95%;text-shadow:0 2px 18px #00131f}
+.kicker{font-size:10px;letter-spacing:.2em;color:var(--mint);font-weight:800}
+h1{font-size:clamp(29px,8vw,42px);line-height:.98;letter-spacing:-.045em;margin:12px 0}
+.sub{font-size:14px;line-height:1.4;color:#d4e9ed;margin:0 auto;max-width:300px}
+.bottom{margin-top:auto;padding-bottom:3%;font-weight:900;letter-spacing:.12em;font-size:11px}
+.controls{background:var(--panel);border:1px solid #234459;border-radius:16px;padding:12px;margin:12px auto 0;max-width:430px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row+ .row{margin-top:9px}
+button,select{border:1px solid #35566a;background:#17374a;color:white;border-radius:10px;padding:11px 12px;font-weight:700;font-size:12px}
+button{flex:1;min-width:95px}button.primary{background:#b8f7e8;color:#062334;border-color:#b8f7e8}button:disabled{opacity:.45}
+label{display:block;color:#b4ccd4;font-size:11px;margin:10px 0 5px}
+input[type=range]{width:100%;accent-color:#8af3df}
+.note{color:#9db8c3;font-size:11px;line-height:1.5;margin:10px 2px}
+a{color:#8af3df}
+#status{color:var(--mint);font-size:11px;min-height:16px;margin-top:8px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+<header><strong>ORS / 3D AD STUDIO</strong><span>MOBILE PREVIEW · BETA</span></header>
+<main>
+<div id="stage">
+<div class="overlay">
+<div class="top"><span>HYDRATION SCIENCE</span><span>01 / 03</span></div>
+<div class="copy"><div class="kicker" id="kicker">WHEN YOUR BODY NEEDS HYDRATION</div><h1 id="headline">Restore the balance.</h1><p class="sub" id="subline">A cinematic 3D product scene — replace this placeholder pack with your real product artwork.</p></div>
+<div class="bottom" id="footer">REHYDRATE THE RIGHT WAY</div>
+</div>
+</div>
+<section class="controls">
+<div class="row"><button id="prev">← Previous</button><button id="next">Next scene →</button></div>
+<div class="row"><button id="rotate" class="primary">Pause rotation</button><button id="record">Record 8-sec video</button></div>
+<label for="speed">Camera / product movement</label><input id="speed" type="range" min="0" max="2" step=".1" value="1">
+<div class="row"><button id="reset">Reset scene</button><button id="download" disabled>Download video</button></div>
+<div id="status">Loading 3D scene…</div>
+<p class="note">This is a real-time Three.js 3D scene, not a pre-rendered 2D animation. Recording uses your phone browser's supported WebM recorder. For final editing, try <a href="https://f-droid.org/packages/org.videomator/" target="_blank" rel="noreferrer">Videomator (open source)</a>. Product artwork is a placeholder; do not publish it as an actual ORS pack.</p>
+</section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+const stage=document.querySelector('#stage');
+const scene=new THREE.Scene();scene.background=new THREE.Color('#09283b');scene.fog=new THREE.Fog('#09283b',8,19);
+const camera=new THREE.PerspectiveCamera(34,9/16,.1,100);camera.position.set(0,1.1,9.7);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(540,960,false);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;stage.prepend(renderer.domElement);
+const hemi=new THREE.HemisphereLight(0xc9ffff,0x092033,2.1);scene.add(hemi);
+const key=new THREE.DirectionalLight(0xffffff,3.2);key.position.set(4,6,7);scene.add(key);
+const rim=new THREE.PointLight(0x45e8d6,55,12);rim.position.set(-4,2,1);scene.add(rim);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4,64),new THREE.MeshStandardMaterial({color:0x0b4557,roughness:.38,metalness:.18}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.1;scene.add(floor);
+const product=new THREE.Group();scene.add(product);
+const pouchMat=new THREE.MeshPhysicalMaterial({color:0xc9fff1,roughness:.28,metalness:.12,clearcoat:.7,clearcoatRoughness:.22});
+const shape=new THREE.Shape();shape.moveTo(-.92,-1.65);shape.lineTo(.92,-1.65);shape.lineTo(1,-1.52);shape.lineTo(.94,1.58);shape.lineTo(.86,1.7);shape.lineTo(-.86,1.7);shape.lineTo(-.96,1.58);shape.lineTo(-1,-1.52);shape.closePath();
+const pouch=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:.13,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.045,bevelThickness:.05}),pouchMat);product.add(pouch);
+const side=new THREE.Mesh(new THREE.BoxGeometry(.12,3.15,.16),new THREE.MeshStandardMaterial({color:0x258b8d,metalness:.3,roughness:.3}));side.position.set(.97,0,.02);product.add(side);
+const labelCanvas=document.createElement('canvas');labelCanvas.width=512;labelCanvas.height=900;const ctx=labelCanvas.getContext('2d');
+const grad=ctx.createLinearGradient(0,0,512,900);grad.addColorStop(0,'#eafff8');grad.addColorStop(.5,'#b8f2e5');grad.addColorStop(1,'#f8ffff');ctx.fillStyle=grad;ctx.fillRect(0,0,512,900);
+ctx.fillStyle='#087a80';ctx.fillRect(28,32,456,10);ctx.fillRect(28,858,456,10);
+ctx.textAlign='center';ctx.fillStyle='#07868c';ctx.font='bold 100px Arial';ctx.fillText('ORS',256,340);
+ctx.fillStyle='#07354a';ctx.font='bold 42px Arial';ctx.fillText('ORAL REHYDRATION',256,420);ctx.fillText('SALTS',256,475);
+ctx.fillStyle='#168b8d';ctx.fillRect(100,530,312,5);ctx.fillStyle='#174e5c';ctx.font='bold 23px Arial';ctx.fillText('ELECTROLYTE SOLUTION',256,585);
+ctx.font='bold 19px Arial';ctx.fillText('DEMO PACKAGING · NOT FOR SALE',256,790);
+const tex=new THREE.CanvasTexture(labelCanvas);tex.colorSpace=THREE.SRGBColorSpace;
+const label=new THREE.Mesh(new THREE.PlaneGeometry(1.72,3.03),new THREE.MeshBasicMaterial({map:tex,transparent:false}));label.position.set(0,0,.205);product.add(label);
+product.position.set(-.72,-.05,0);product.rotation.y=-.22;
+const glass=new THREE.Group();glass.position.set(1.15,-.55,.1);scene.add(glass);
+const glassMat=new THREE.MeshPhysicalMaterial({color:0xb7ffff,metalness:0,roughness:.08,transmission:.55,thickness:.18,transparent:true,opacity:.34});
+const cup=new THREE.Mesh(new THREE.CylinderGeometry(.64,.48,2.1,48,1,true),glassMat);glass.add(cup);
+const water=new THREE.Mesh(new THREE.CylinderGeometry(.48,.39,1.08,48),new THREE.MeshPhysicalMaterial({color:0x24b9d0,roughness:.12,metalness:.04,transparent:true,opacity:.8}));water.position.y=-.42;glass.add(water);
+const rimMesh=new THREE.Mesh(new THREE.TorusGeometry(.64,.035,12,64),new THREE.MeshStandardMaterial({color:0xd9ffff,metalness:.25,roughness:.18}));rimMesh.rotation.x=Math.PI/2;rimMesh.position.y=1.05;glass.add(rimMesh);
+const bubbles=new THREE.Group();glass.add(bubbles);for(let i=0;i<16;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.035+Math.random()*.035,12,10),new THREE.MeshBasicMaterial({color:0xd8ffff,transparent:true,opacity:.75}));b.position.set((Math.random()-.5)*.6,-.85+Math.random()*.8,(Math.random()-.5)*.35);b.userData.phase=Math.random()*6;bubbles.add(b)}
+const dust=new THREE.Group();scene.add(dust);for(let i=0;i<34;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.018+Math.random()*.025,8,8),new THREE.MeshBasicMaterial({color:i%2?0x8af3df:0x71ddeb,transparent:true,opacity:.65}));p.position.set((Math.random()-.5)*6,(Math.random()-.5)*6,(Math.random()-.5)*2);p.userData.phase=Math.random()*6;dust.add(p)}
+const scenes=[
+{kick:'WHEN YOUR BODY NEEDS HYDRATION',title:'Restore the balance.',sub:'A cinematic 3D product scene. Replace this demo pack with your real product artwork.',foot:'REHYDRATE THE RIGHT WAY'},
+{kick:'WATER · GLUCOSE · ELECTROLYTES',title:'Designed for rehydration.',sub:'ORS supports absorption of water and salts. Follow the exact instructions on the product label.',foot:'THE SCIENCE OF REHYDRATION'},
+{kick:'PREPARE AS DIRECTED',title:'Every sachet. The right amount of water.',sub:'Use the precise water volume stated on your ORS sachet. Do not invent or alter mixing directions.',foot:'READ THE PACK INSTRUCTIONS'}
+];let idx=0,playing=true,speed=1,recorder=null,chunks=[],recorded=null,recordTimer=null;
+function setScene(i){idx=(i+scenes.length)%scenes.length;const s=scenes[idx];document.querySelector('#kicker').textContent=s.kick;document.querySelector('#headline').textContent=s.title;document.querySelector('#subline').textContent=s.sub;document.querySelector('#footer').textContent=s.foot;document.querySelector('.top span:last-child').textContent='0'+(idx+1)+' / 03'}
+document.querySelector('#prev').onclick=()=>setScene(idx-1);document.querySelector('#next').onclick=()=>setScene(idx+1);
+document.querySelector('#rotate').onclick=()=>{playing=!playing;document.querySelector('#rotate').textContent=playing?'Pause rotation':'Resume rotation'};
+document.querySelector('#speed').oninput=e=>speed=+e.target.value;
+document.querySelector('#reset').onclick=()=>{product.rotation.set(0,-.22,0);product.position.set(-.72,-.05,0);camera.position.set(0,1.1,9.7);setScene(0);playing=true;document.querySelector('#rotate').textContent='Pause rotation'};
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(540,960,false)}window.addEventListener('resize',resize);
+const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();if(playing){product.rotation.y=-.22+Math.sin(t*.55)*.22*speed;product.rotation.x=Math.sin(t*.4)*.035*speed;product.position.y=-.05+Math.sin(t*1.15)*.09*speed;glass.rotation.y=Math.sin(t*.5)*.08*speed;bubbles.children.forEach(b=>{b.position.y=-.85+((t*.28+b.userData.phase)%1)*.85})}dust.children.forEach(p=>p.position.y+=Math.sin(t+p.userData.phase)*.0008);renderer.render(scene,camera)}animate();resize();
+const status=document.querySelector('#status');status.textContent='3D scene ready. Rotate, change scenes or record a preview.';
+document.querySelector('#record').onclick=()=>{if(!renderer.domElement.captureStream||!window.MediaRecorder){status.textContent='This browser does not support canvas video recording. Use Android screen recording instead.';return}if(recorder&&recorder.state==='recording')return;chunks=[];const stream=renderer.domElement.captureStream(30);let mime='video/webm;codecs=vp9';if(!MediaRecorder.isTypeSupported(mime))mime='video/webm';try{recorder=new MediaRecorder(stream,{mimeType:mime});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{recorded=new Blob(chunks,{type:'video/webm'});const url=URL.createObjectURL(recorded);const a=document.createElement('a');a.href=url;a.download='ors-3d-preview.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='Recording saved. Import the WebM into Videomator for sound and final editing.'};recorder.start();status.textContent='Recording 8 seconds…';document.querySelector('#record').disabled=true;setTimeout(()=>{recorder.stop();document.querySelector('#record').disabled=false},8000)}catch(e){status.textContent='Recording unavailable. Use Android screen recording.'}};
+</script>
+</body></html>
